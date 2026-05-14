@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seoul Tour Plan — Traditional & Charming</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #faf8f4;
+    --warm: #f5f0e8;
+    --accent: #c4564a;
+    --accent-light: #e8847a;
+    --teal: #2d6a6a;
+    --teal-light: #3d8a8a;
+    --gold: #c9a96e;
+    --gold-light: #e0c998;
+    --sage: #7a8f6e;
+    --muted: #8a8578;
+    --light-border: rgba(26,26,46,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #1a1a2e 0%, #2d3a4a 40%, #3d5a5a 70%, #2d6a6a 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 80%, rgba(196,86,74,0.15), transparent),
+      radial-gradient(ellipse 500px 500px at 80% 20%, rgba(201,169,110,0.12), transparent);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    max-width: 700px;
+  }
+
+  .hero-ko {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--gold-light);
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 0.5rem 1.2rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-badge span { color: var(--accent-light); font-weight: 600; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.6; transform: translateX(-50%) translateY(4px); }
+  }
+
+  /* ── OVERVIEW BAR ── */
+  .overview-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+  }
+
+  .overview-bar .stat {
+    text-align: center;
+  }
+
+  .overview-bar .stat strong {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── DAY TABS ── */
+  .day-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--light-border);
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .day-tab {
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .day-tab:hover { color: var(--ink); }
+
+  .day-tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .day-tab .tab-theme {
+    display: none;
+    font-weight: 400;
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  @media(min-width:768px) {
+    .day-tab .tab-theme { display: inline; margin-left: 0.3rem; }
+  }
+
+  /* ── DAY SECTION ── */
+  .day-section {
+    display: none;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .day-section.active { display: block; animation: fadeIn 0.5s; }
+
+  .day-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .day-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .day-subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 550px;
+    margin: 0 auto;
+  }
+
+  .day-source {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    color: var(--teal);
+    background: rgba(45,106,106,0.08);
+    padding: 0.25rem 0.8rem;
+    border-radius: 100px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.65rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--teal), var(--gold));
+    border-radius: 2px;
+  }
+
+  .stop {
+    position: relative;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s forwards;
+  }
+
+  .stop:nth-child(1) { animation-delay: 0.1s; }
+  .stop:nth-child(2) { animation-delay: 0.2s; }
+  .stop:nth-child(3) { animation-delay: 0.3s; }
+  .stop:nth-child(4) { animation-delay: 0.4s; }
+  .stop:nth-child(5) { animation-delay: 0.5s; }
+  .stop:nth-child(6) { animation-delay: 0.6s; }
+  .stop:nth-child(7) { animation-delay: 0.7s; }
+
+  .stop-dot {
+    position: absolute;
+    left: -2.15rem;
+    top: 1.3rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--cream);
+    z-index: 1;
+  }
+
+  .stop:nth-child(even) .stop-dot { border-color: var(--teal); }
+  .stop:last-child .stop-dot { border-color: var(--gold); }
+
+  .stop-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--light-border);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .stop-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(26,26,46,0.06);
+  }
+
+  .stop-time {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .stop-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .stop-name-ko {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .stop-desc {
+    font-size: 0.9rem;
+    color: #4a4a4a;
+    line-height: 1.65;
+    margin-bottom: 0.8rem;
+  }
+
+  .stop-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .tag.palace { background: rgba(196,86,74,0.1); color: var(--accent); }
+  .tag.culture { background: rgba(45,106,106,0.1); color: var(--teal); }
+  .tag.food { background: rgba(201,169,110,0.15); color: #8a7040; }
+  .tag.shop { background: rgba(122,143,110,0.15); color: var(--sage); }
+  .tag.nature { background: rgba(100,140,100,0.12); color: #4a7a4a; }
+  .tag.nightlife { background: rgba(100,80,160,0.1); color: #6a5a9a; }
+  .tag.tip { background: rgba(26,26,46,0.06); color: var(--muted); }
+
+  /* ── MEAL BOX ── */
+  .meal-box {
+    background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(196,86,74,0.05));
+    border: 1px dashed var(--gold);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-top: 0.8rem;
+  }
+
+  .meal-box-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .meal-box p {
+    font-size: 0.85rem;
+    color: #5a5a5a;
+  }
+
+  /* ── PRO TIP ── */
+  .pro-tip {
+    background: rgba(45,106,106,0.06);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    padding: 1rem 1.2rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--teal);
+  }
+
+  .pro-tip strong { color: var(--ink); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+  }
+
+  .footer a {
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px) {
+    .overview-bar { gap: 1rem; }
+    .timeline { padding-left: 2rem; }
+    .stop-dot { left: -1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-ko">서울 여행 계획</p>
+    <h1>Seoul, <em>Authentically</em></h1>
+    <p class="hero-sub">A 5-day tour plan built on VISITKOREA's curated themes — palaces, tradition, street food, and the beating heart of Seoul.</p>
+    <div class="hero-badge">
+      Based on <span>VISITKOREA Suggested Itineraries</span>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll to explore ↓</div>
+</section>
+
+<!-- ═══ OVERVIEW ═══ -->
+<div class="overview-bar">
+  <div class="stat"><strong>5</strong> Days</div>
+  <div class="stat"><strong>25+</strong> Spots</div>
+  <div class="stat"><strong>2</strong> VISITKOREA Themes</div>
+  <div class="stat"><strong>Seoul</strong> City Center</div>
+</div>
+
+<!-- ═══ DAY TABS ═══ -->
+<nav class="day-nav">
+  <button class="day-tab active" data-day="1">Day 1 <span class="tab-theme">· Palace & Vibe</span></button>
+  <button class="day-tab" data-day="2">Day 2 <span class="tab-theme">· Traditional & Charming</span></button>
+  <button class="day-tab" data-day="3">Day 3 <span class="tab-theme">· Culture & Art</span></button>
+  <button class="day-tab" data-day="4">Day 4 <span class="tab-theme">· Nature & Village</span></button>
+  <button class="day-tab" data-day="5">Day 5 <span class="tab-theme">· Markets & Farewell</span></button>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DAY 1 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="day-section active" data-day="1">
+  <div class="day-header">
+    <div class="day-label">Day One</div>
+    <h2 class="day-title">Feel Korea's Vibe in the Center of Seoul</h2>
+    <p class="day-subtitle">The grand palaces and plazas of Jongno — Seoul's royal heart. Walk through centuries of history, all within a morning's stroll.</p>
+    <span class="day-source">🗺️ VISITKOREA Theme: "Feel Korea's vibe in the center of Seoul!"</span>
+  </div>
+
+  <div class="timeline">
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">9:00 AM — Morning</div>
+        <div class="stop-name">Gwanghwamun Gate</div>
+        <div class="stop-name-ko">광화문</div>
+        <p class="stop-desc">Begin your Seoul story at the grand main gate of Gyeongbokgung Palace. The Royal Guard Changing Ceremony happens at 10:00 AM and 2:00 PM — arrive early to get a front-row spot. The ceremony runs about 20 minutes with guards in vibrant Joseon-era costumes and a royal court band.</p>
+        <div class="stop-tags">
+          <span class="tag palace">Palace</span>
+          <span class="tag tip">Free · Closed Tuesdays</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">10:30 AM</div>
+        <div class="stop-name">Gyeongbokgung Palace</div>
+        <div class="stop-name-ko">경복궁</div>
+        <p class="stop-desc">The grandest of Seoul's five royal palaces, built in 1395. Explore Geunjeongjeon (throne hall), the beautiful Gyeonghoeru Pavilion floating on its lake, and the National Folk Museum inside the grounds. Rent a hanbok nearby for free palace entry and unforgettable photos.</p>
+        <div class="stop-tags">
+          <span class="tag palace">Palace</span>
+          <span class="tag culture">UNESCO Nearby</span>
+          <span class="tag tip">₩3,000 · Free with Hanbok</span>
+        </div>
+        <div class="meal-box">
+          <div class="meal-box-title">🍜 Lunch Recommendation</div>
+          <p><strong>Tosokchon Samgyetang</strong> — Famous ginseng chicken soup restaurant, a 5-minute walk from the palace. The rich broth with a whole young chicken stuffed with rice, ginseng, and jujubes is the ultimate traditional Korean comfort meal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">1:30 PM — Afternoon</div>
+        <div class="stop-name">National Museum of Korean Contemporary History</div>
+        <div class="stop-name-ko">대한민국역사박물관</div>
+        <p class="stop-desc">Right on Gwanghwamun Square, this free museum traces Korea's dramatic modern transformation — from the Korean War to the economic miracle to K-pop. A powerful complement to the Joseon history you just walked through.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Museum</span>
+          <span class="tag tip">Free Admission</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">3:00 PM</div>
+        <div class="stop-name">MMCA Seoul (National Museum of Modern and Contemporary Art)</div>
+        <div class="stop-name-ko">국립현대미술관 서울관</div>
+        <p class="stop-desc">Tucked right beside the palace grounds, this striking contemporary art museum sits in a beautifully converted military complex. Korean and international exhibitions rotate regularly — a wonderful contrast of old and new Seoul.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Art</span>
+          <span class="tag tip">₩4,000 · Free for some exhibits</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">5:00 PM — Evening</div>
+        <div class="stop-name">Ground Seesaw Seochon</div>
+        <div class="stop-name-ko">그라운드시소 서촌</div>
+        <p class="stop-desc">End Day 1 in Seochon Village, the quiet western neighbor of the palace. Ground Seesaw is a multicultural space — part cinema, part café, part gallery — where Seoul's tradition, history, and trends collide. Wander Seochon's narrow alleys for small galleries and artisan coffee shops.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Café & Culture</span>
+          <span class="tag shop">Seochon Village</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-tip">
+    <strong>💡 Pro Tip:</strong> Buy the <strong>Integrated Palace Ticket</strong> (₩10,000) — it covers all 4 palaces + Jongmyo Shrine and is valid for 3 months. You'll use it on Days 1, 3, and 4.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DAY 2 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="day-section" data-day="2">
+  <div class="day-header">
+    <div class="day-label">Day Two</div>
+    <h2 class="day-title">An Authentic Korean Trip, Traditional & Charming</h2>
+    <p class="day-subtitle">Hanok alleys, artisan tea, antique treasures, and the legendary Gwangjang Market — this is Seoul at its most genuine.</p>
+    <span class="day-source">🗺️ VISITKOREA Theme: "An authentic Korean trip, traditional and charming"</span>
+  </div>
+
+  <div class="timeline">
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">9:30 AM — Morning</div>
+        <div class="stop-name">Insadong</div>
+        <div class="stop-name-ko">인사동</div>
+        <p class="stop-desc">Seoul's cultural and antique district. Browse traditional craft shops, calligraphy studios, and ceramic galleries. Visit the Ssamziegil open-air mall — a spiraling walkway lined with indie artisan shops. Stop into a traditional teahouse for yuja-cha (citron tea) or ssanghwa-tang (herbal tonic).</p>
+        <div class="stop-tags">
+          <span class="tag culture">Traditional Arts</span>
+          <span class="tag shop">Shopping</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">11:30 AM</div>
+        <div class="stop-name">Ikseon-dong Hanok Village</div>
+        <div class="stop-name-ko">익선동 한옥마을</div>
+        <p class="stop-desc">Seoul's trendiest traditional neighborhood — 1930s hanok houses reimagined as chic cafés, wine bars, and boutiques. The narrow maze-like alleys feel like stepping into a film set. It's where Seoul's young creatives go for weekend brunch. Incredibly photogenic.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Hanok</span>
+          <span class="tag food">Cafés</span>
+          <span class="tag shop">Trendy</span>
+        </div>
+        <div class="meal-box">
+          <div class="meal-box-title">☕ Café Recommendation</div>
+          <p><strong>Seoul Coffee</strong> or <strong>Café Onion Anguk</strong> (nearby) — enjoy hand-drip coffee in a beautifully restored hanok. The contrast of espresso machines inside hundred-year-old wooden beams is pure Ikseon-dong magic.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">1:30 PM — Afternoon</div>
+        <div class="stop-name">Bukchon Hanok Village</div>
+        <div class="stop-name-ko">북촌 한옥마을</div>
+        <p class="stop-desc">600 years of history nestled between two palaces. These traditional Korean houses with their iconic curved tile roofs were originally home to Joseon-era nobility. Walk the famous "8 scenic views" trail for the most photogenic angles. Some hanoks now host craft workshops (knot-tying, natural dyeing).</p>
+        <div class="stop-tags">
+          <span class="tag culture">Heritage</span>
+          <span class="tag tip">Free · Please keep quiet for residents</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">3:30 PM</div>
+        <div class="stop-name">Baek In-je's House</div>
+        <div class="stop-name-ko">백인제 가옥</div>
+        <p class="stop-desc">A rare glimpse into early 20th-century upper-class Korean life. This beautifully preserved estate blends traditional Korean, Japanese, and Western architecture — reflecting the cultural collision of colonial-era Korea. The tranquil garden is especially lovely.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Historic Home</span>
+          <span class="tag tip">Free Admission</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">5:30 PM — Evening</div>
+        <div class="stop-name">Gwangjang Market</div>
+        <div class="stop-name-ko">광장시장</div>
+        <p class="stop-desc">Korea's oldest and most beloved traditional market (est. 1905). The food alley is legendary — find a seat at a communal table and feast. This is where Anthony Bourdain ate bindaetteok and where Netflix's "Street Food" was filmed.</p>
+        <div class="stop-tags">
+          <span class="tag food">Street Food</span>
+          <span class="tag culture">Traditional Market</span>
+        </div>
+        <div class="meal-box">
+          <div class="meal-box-title">🥟 Must-Try at Gwangjang</div>
+          <p><strong>Bindaetteok</strong> (mung bean pancakes) · <strong>Mayak gimbap</strong> ("addictive" mini rice rolls) · <strong>Bibim-guksu</strong> (spicy cold noodles) · <strong>Yukhoe</strong> (Korean beef tartare — a local delicacy!)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-tip">
+    <strong>💡 Pro Tip:</strong> Wear comfortable shoes — Day 2 involves a lot of walking on stone and narrow alley paths. Bukchon's hills are gentle but steady. The Gwangjang Market evening crowds are part of the experience!
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DAY 3 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="day-section" data-day="3">
+  <div class="day-header">
+    <div class="day-label">Day Three</div>
+    <h2 class="day-title">Palaces, Secrets & Sacred Spaces</h2>
+    <p class="day-subtitle">The "beautiful palace" Changdeokgung and its legendary Secret Garden, the sacred Jongmyo Shrine, and Jogyesa Temple — Seoul's spiritual dimension.</p>
+    <span class="day-source">🗺️ Combining both VISITKOREA themes + Palace itinerary</span>
+  </div>
+
+  <div class="timeline">
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">9:00 AM — Morning</div>
+        <div class="stop-name">Changdeokgung Palace & Secret Garden</div>
+        <div class="stop-name-ko">창덕궁 · 후원</div>
+        <p class="stop-desc">A UNESCO World Heritage Site and arguably the most beautiful of Seoul's palaces — designed to harmonize with the surrounding natural landscape rather than impose a rigid grid. The Huwon (Secret Garden) is a 78-acre woodland with pavilions, lotus ponds, and centuries-old trees. Guided tours only for the garden — book in advance.</p>
+        <div class="stop-tags">
+          <span class="tag palace">Palace</span>
+          <span class="tag nature">UNESCO Heritage</span>
+          <span class="tag tip">₩8,000 with garden · Book ahead</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">12:00 PM</div>
+        <div class="stop-name">Changgyeonggung Palace</div>
+        <div class="stop-name-ko">창경궁</div>
+        <p class="stop-desc">Connected to Changdeokgung by a walkway, this quieter palace has a serene botanical feel. The Chundangji pond area is stunning in any season. Far fewer tourists here, so you can take your time and really absorb the atmosphere.</p>
+        <div class="stop-tags">
+          <span class="tag palace">Palace</span>
+          <span class="tag tip">₩1,000 · Free with Integrated Ticket</span>
+        </div>
+        <div class="meal-box">
+          <div class="meal-box-title">🍜 Lunch Recommendation</div>
+          <p><strong>Yongsusan</strong> — Elegant Korean royal court cuisine near the palaces. A splurge-worthy experience serving dishes inspired by what Joseon kings actually ate. Seafood specialties in a beautiful traditional setting.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">2:30 PM — Afternoon</div>
+        <div class="stop-name">Jongmyo Shrine</div>
+        <div class="stop-name-ko">종묘</div>
+        <p class="stop-desc">The oldest and most authentic Confucian royal shrine in the world (UNESCO). This is where Joseon kings performed ancestral rites for over 500 years. The Jeongjeon Hall's 101-meter-long facade is hauntingly beautiful in its simplicity. Free English guided tours available.</p>
+        <div class="stop-tags">
+          <span class="tag culture">UNESCO Heritage</span>
+          <span class="tag tip">₩1,000 · Guided tours only (Sat: open)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">4:30 PM — Late Afternoon</div>
+        <div class="stop-name">Jogyesa Temple</div>
+        <div class="stop-name-ko">조계사</div>
+        <p class="stop-desc">The chief temple of Korean Zen Buddhism, right in the city center. Incense smoke, prayer beads clicking, and a 500-year-old white pine — a moment of calm in the urban rush. If you visit during Buddha's Birthday (May), thousands of colorful lanterns light up the grounds.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Temple</span>
+          <span class="tag tip">Free · Open daily</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">6:30 PM — Evening</div>
+        <div class="stop-name">Cheonggyecheon Stream</div>
+        <div class="stop-name-ko">청계천</div>
+        <p class="stop-desc">An 11-km urban stream running through downtown Seoul — once buried under a highway, now one of the city's most beloved public spaces. Walk along the illuminated waterway as the city transitions into evening. Start near Gwanghwamun and stroll east.</p>
+        <div class="stop-tags">
+          <span class="tag nature">Urban Oasis</span>
+          <span class="tag tip">Free · Open 24hrs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-tip">
+    <strong>💡 Pro Tip:</strong> The Changdeokgung Secret Garden tour sells out fast — <strong>book online at least 2–3 days ahead</strong> at the Cultural Heritage Administration website. English tours are typically at 10:30 AM and 2:30 PM.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DAY 4 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="day-section" data-day="4">
+  <div class="day-header">
+    <div class="day-label">Day Four</div>
+    <h2 class="day-title">Namsan, Views & Hidden Villages</h2>
+    <p class="day-subtitle">From Deoksugung's guard ceremony to Namsan Tower's panoramic views, with a detour through the charming Namsangol Hanok Village.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">9:30 AM — Morning</div>
+        <div class="stop-name">Deoksugung Palace & Stone Wall Road</div>
+        <div class="stop-name-ko">덕수궁 · 돌담길</div>
+        <p class="stop-desc">The only palace with a Western-style building (Seokjojeon Hall, a neoclassical stone building from 1910). Catch the Royal Guard Changing Ceremony at 11:00 AM. Afterwards, walk the famous Deoksugung Stone Wall Road (돌담길) — one of Seoul's most romantic strolls.</p>
+        <div class="stop-tags">
+          <span class="tag palace">Palace</span>
+          <span class="tag tip">₩1,000 · Guard Ceremony 11:00 & 14:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">12:00 PM</div>
+        <div class="stop-name">Namsangol Hanok Village</div>
+        <div class="stop-name-ko">남산골 한옥마을</div>
+        <p class="stop-desc">Five restored Joseon-era hanok houses at the foot of Namsan Mountain, including a nobleman's estate and a commoner's home. Unlike Bukchon (where people live), you can freely enter and explore inside these houses. Traditional cultural experiences (calligraphy, tea ceremony) are often offered free.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Hanok</span>
+          <span class="tag tip">Free Admission</span>
+        </div>
+        <div class="meal-box">
+          <div class="meal-box-title">🍜 Lunch Recommendation</div>
+          <p><strong>Myeongdong Kyoja</strong> — A legendary noodle restaurant (est. 1966) in nearby Myeongdong. Their kalguksu (knife-cut noodle soup) and handmade mandu (dumplings) have remained unchanged for decades. Expect a queue — it moves fast and is absolutely worth the wait.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">2:30 PM — Afternoon</div>
+        <div class="stop-name">Namsan Seoul Tower (N Tower)</div>
+        <div class="stop-name-ko">남산서울타워</div>
+        <p class="stop-desc">Take the Namsan Cable Car up to the iconic tower for 360° views of Seoul. On clear days, you can see all five palaces, the Han River, and mountains beyond. The "love lock" fence is a Seoul signature. Walk down through the forest trails if your legs are up for it.</p>
+        <div class="stop-tags">
+          <span class="tag nature">Viewpoint</span>
+          <span class="tag tip">Tower ₩21,000 · Cable car ₩14,000 round-trip</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">5:30 PM — Evening</div>
+        <div class="stop-name">Myeongdong Street Food & Shopping</div>
+        <div class="stop-name-ko">명동</div>
+        <p class="stop-desc">Seoul's most famous shopping district comes alive in the evening. The street food carts are the real star — egg bread, tornado potatoes, hotteok (sweet pancakes), and tteokbokki. Also the epicenter of Korean skincare shopping with countless beauty brand flagship stores.</p>
+        <div class="stop-tags">
+          <span class="tag food">Street Food</span>
+          <span class="tag shop">K-Beauty</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-tip">
+    <strong>💡 Pro Tip:</strong> Visit Namsan Tower around sunset (5–6 PM in spring/fall) to see Seoul in both daylight and illuminated at night. The view at dusk is unmatched.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DAY 5 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="day-section" data-day="5">
+  <div class="day-header">
+    <div class="day-label">Day Five</div>
+    <h2 class="day-title">Markets, Memories & the Modern City</h2>
+    <p class="day-subtitle">A final morning of market magic, a stroll through Seoul's most creative neighborhoods, and a rooftop farewell.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">8:30 AM — Morning</div>
+        <div class="stop-name">Namdaemun Market</div>
+        <div class="stop-name-ko">남대문시장</div>
+        <p class="stop-desc">Korea's largest traditional market (est. 1414 — yes, 600+ years old). Come early when the wholesale energy is at its peak. Over 10,000 shops selling everything from ginseng to galbi-jjim. The food alley's kalguksu, hotteok, and japchae are a perfect Seoul breakfast.</p>
+        <div class="stop-tags">
+          <span class="tag food">Traditional Market</span>
+          <span class="tag shop">Wholesale</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">11:00 AM</div>
+        <div class="stop-name">Dongdaemun Design Plaza (DDP)</div>
+        <div class="stop-name-ko">동대문디자인플라자</div>
+        <p class="stop-desc">Zaha Hadid's stunning neo-futuristic landmark — a silver spaceship landed in the middle of Seoul's historic market district. Browse design exhibitions, the LED Rose Garden, and concept shops inside. The dramatic curves are worth the visit for architecture alone.</p>
+        <div class="stop-tags">
+          <span class="tag culture">Architecture</span>
+          <span class="tag tip">Exhibitions vary · Exterior free</span>
+        </div>
+        <div class="meal-box">
+          <div class="meal-box-title">🍖 Lunch Recommendation</div>
+          <p><strong>Korean BBQ farewell lunch.</strong> Choose from Maple Tree House (Itaewon) or any local 고깃집 in the Jongno area. Grill your own samgyeopsal (pork belly) or galbi (marinated short ribs) tableside — the most quintessentially Korean dining experience.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">2:00 PM — Afternoon</div>
+        <div class="stop-name">Hongdae & Yeonnam-dong</div>
+        <div class="stop-name-ko">홍대 · 연남동</div>
+        <p class="stop-desc">Seoul's creative youth district. Hongdae pulses with indie music, street performances, vintage shops, and some of Seoul's best cafés. Walk through Yeonnam-dong's tree-lined streets for the local hipster vibe. Gyeongui Line Forest Park connects the two — a converted railroad turned urban garden path.</p>
+        <div class="stop-tags">
+          <span class="tag nightlife">Youth Culture</span>
+          <span class="tag shop">Indie Shopping</span>
+          <span class="tag food">Cafés</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-card">
+        <div class="stop-time">5:00 PM — Farewell Evening</div>
+        <div class="stop-name">Han River Sunset</div>
+        <div class="stop-name-ko">한강</div>
+        <p class="stop-desc">End your Seoul trip the way locals do — with fried chicken and beer (치맥, "chimaek") by the Han River. Grab a delivery order, find a spot at Yeouido Hangang Park or Ttukseom, and watch the sun set over the water and the city skyline light up. This is peak Seoul.</p>
+        <div class="stop-tags">
+          <span class="tag food">Chimaek 🍗🍺</span>
+          <span class="tag nature">River Park</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-tip">
+    <strong>💡 Pro Tip:</strong> Download <strong>Naver Map</strong> (not Google Maps!) for navigating Seoul — it's far more accurate for Korean addresses, subway transfers, and bus routes. Also grab the <strong>Metroid HD</strong> app for subway-specific routing.
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <p style="margin-bottom:0.5rem;">Built from <a href="https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltList.do?menuSn=217" target="_blank">VISITKOREA Suggested Itineraries</a></p>
+  <p>Themes: "Feel Korea's vibe in the center of Seoul!" · "An authentic Korean trip, traditional and charming"</p>
+  <p style="margin-top:1rem; opacity:0.5;">서울에서 좋은 시간 보내세요! 🇰🇷</p>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.day-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const day = tab.dataset.day;
+      document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.day-section[data-day="${day}"]`).classList.add('active');
+      // Re-trigger animations
+      document.querySelectorAll(`.day-section[data-day="${day}"] .stop`).forEach((s, i) => {
+        s.style.animation = 'none';
+        s.offsetHeight;
+        s.style.animation = `fadeUp 0.6s ${0.1 * (i + 1)}s forwards`;
+      });
+    });
+  });
+</script>
+</body>
+</html>
